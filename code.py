@@ -15,7 +15,7 @@ LINKS = [
 
 print("Бот запущен")
 
-@bot.message_handler(commands=['start'])
+@bot.message_handler(commands=['start','help'])
 def start_command(message):
     text = (
         f'Привет, {message.from_user.first_name}!💫\n'
@@ -44,14 +44,16 @@ def send_info(message):
     )
     bot.send_message(message.chat.id, text)
 
-
-
-
 @bot.message_handler(commands=['link'])
 def send_link(message):
     if not LINKS:
         bot.send_message(message.chat.id, 'Список ссылок пуст.')
     else:
         bot.send_message(message.chat.id, choice(LINKS))
+
+charity_link = "https://naturefond.ru/about"
+@bot.message_handler(commands=['charity'])
+def send_link(message):
+    bot.send_message(message.chat.id, charity_link)
 
 bot.infinity_polling()
